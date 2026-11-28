@@ -5,7 +5,8 @@ import {
   createIndustrialRockTexture, 
   createCrystalRockTexture,
   createCyberLatticeTexture,
-  createAmberRadarTexture
+  createAmberRadarTexture,
+  createHarmonicWaveTexture
 } from './textures.js';
 
 // ==========================================
@@ -893,4 +894,191 @@ export function buildPlanet5(parentGroup) {
     type: 'radar',
     id: 'planet5'
   };
+}
+
+/**
+ * Shared tectonic planet builder for planets 6 through 9.
+ * Builds core, inner mantle, outer mantle, and crust plate layers with air gaps.
+ */
+function buildTectonicPlanet(parentGroup, {
+  id,
+  type,
+  config,
+  texture,
+  coreColor,
+  coreEmissive,
+  innerColor,
+  innerEmissive,
+  outerColor,
+  outerEmissive,
+  crustColor,
+  crustEmissive,
+  roughness = 0.72,
+  metalness = 0.2
+}) {
+  const group = new THREE.Group();
+
+  const makeMat = (color, emissive, emissiveIntensity, bumpScale, r = roughness, m = metalness) =>
+    new THREE.MeshStandardMaterial({
+      color,
+      emissive,
+      emissiveIntensity,
+      map: texture,
+      bumpMap: texture,
+      bumpScale,
+      roughness: r,
+      metalness: m
+    });
+
+  const coreMat = makeMat(coreColor, coreEmissive, 2.5, 0.14, 0.8, 0.1);
+  const innerMantleMat = makeMat(innerColor, innerEmissive, 0.2, 0.1);
+  const outerMantleMat = makeMat(outerColor, outerEmissive, 0.15, 0.12);
+  const crustMat = makeMat(crustColor, crustEmissive, 0.1, 0.18);
+
+  const coreGeo = new THREE.SphereGeometry(config.size * 0.22, 32, 32);
+  const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+  coreMesh.castShadow = true;
+  coreMesh.receiveShadow = true;
+  group.add(coreMesh);
+
+  const innerMantlePlates = [];
+  const outerMantlePlates = [];
+  const crustPlates = [];
+
+  const layers = [
+    { rIn: 0.27, rOut: 0.49, roughnessAmt: 0.07, mat: innerMantleMat, target: innerMantlePlates },
+    { rIn: 0.52, rOut: 0.73, roughnessAmt: 0.08, mat: outerMantleMat, target: outerMantlePlates },
+    { rIn: 0.76, rOut: 1.0, roughnessAmt: 0.17, mat: crustMat, target: crustPlates }
+  ];
+
+  const divsPhi = 6;
+  const divsTheta = 2;
+  for (let i = 0; i < divsPhi; i++) {
+    for (let j = 0; j < divsTheta; j++) {
+      const phiStart = i * (Math.PI * 2 / divsPhi);
+      const phiLength = Math.PI * 2 / divsPhi;
+      const thetaStart = j * (Math.PI / 2);
+      const thetaLength = Math.PI / 2;
+
+      const phiMid = phiStart + phiLength / 2;
+      const ySign = j === 0 ? 1.0 : -1.0;
+      const tiltAxis = new THREE.Vector3(Math.sin(phiMid), 0, Math.cos(phiMid));
+      const tiltAngle = -ySign * 0.2;
+
+      let normal = null;
+      layers.forEach((layer) => {
+        const helper = new THREE.Group();
+        group.add(helper);
+        const geo = createThickSphereSegment(
+          config.size * layer.rIn,
+          config.size * layer.rOut,
+          phiStart,
+          phiLength,
+          thetaStart,
+          thetaLength
+        );
+        if (!normal) normal = getGeometryCenterNormal(geo);
+        deformSphereToRock(geo, layer.roughnessAmt);
+        const mesh = new THREE.Mesh(geo, layer.mat);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        helper.add(mesh);
+        layer.target.push({ helper, normal, tiltAxis, tiltAngle });
+      });
+    }
+  }
+
+  parentGroup.add(group);
+
+  return {
+    group,
+    coreMesh,
+    innerMantlePlates,
+    outerMantlePlates,
+    crustPlates,
+    glowMaterial: null,
+    config,
+    type,
+    id
+  };
+}
+
+// ------------------------------------------
+// PLANET 6: ASENSE FINANCIAL AI (EMERALD GRAPH)
+// ------------------------------------------
+export function buildPlanet6(parentGroup) {
+  return buildTectonicPlanet(parentGroup, {
+    id: 'planet6',
+    type: 'financial',
+    config: CONFIG.orbits.p6,
+    texture: createCyberLatticeTexture(),
+    coreColor: 0x10b981,
+    coreEmissive: 0x34d399,
+    innerColor: 0x064e3b,
+    innerEmissive: 0x022c22,
+    outerColor: 0x047857,
+    outerEmissive: 0x064e3b,
+    crustColor: 0x059669,
+    crustEmissive: 0x065f46
+  });
+}
+
+// ------------------------------------------
+// PLANET 7: AUTONOMOUS DRL SUITE (NEON CRIMSON)
+// ------------------------------------------
+export function buildPlanet7(parentGroup) {
+  return buildTectonicPlanet(parentGroup, {
+    id: 'planet7',
+    type: 'drl',
+    config: CONFIG.orbits.p7,
+    texture: createHarmonicWaveTexture('#1a0410', 'rgba(255, 34, 102, 0.55)', 'rgba(251, 113, 133, 0.45)'),
+    coreColor: 0xff2266,
+    coreEmissive: 0xff4488,
+    innerColor: 0x500724,
+    innerEmissive: 0x2a0312,
+    outerColor: 0x881337,
+    outerEmissive: 0x4c0519,
+    crustColor: 0xbe123c,
+    crustEmissive: 0x6b0822
+  });
+}
+
+// ------------------------------------------
+// PLANET 8: STREAMING VOICE STT (ARCTIC ICE)
+// ------------------------------------------
+export function buildPlanet8(parentGroup) {
+  return buildTectonicPlanet(parentGroup, {
+    id: 'planet8',
+    type: 'stt',
+    config: CONFIG.orbits.p8,
+    texture: createHarmonicWaveTexture('#031525', 'rgba(56, 189, 248, 0.6)', 'rgba(125, 211, 252, 0.45)'),
+    coreColor: 0x38bdf8,
+    coreEmissive: 0x7dd3fc,
+    innerColor: 0x0c4a6e,
+    innerEmissive: 0x082f49,
+    outerColor: 0x0369a1,
+    outerEmissive: 0x0c4a6e,
+    crustColor: 0x0284c7,
+    crustEmissive: 0x075985
+  });
+}
+
+// ------------------------------------------
+// PLANET 9: LOCAL NEURAL VOICE (ELECTRIC INDIGO)
+// ------------------------------------------
+export function buildPlanet9(parentGroup) {
+  return buildTectonicPlanet(parentGroup, {
+    id: 'planet9',
+    type: 'tts',
+    config: CONFIG.orbits.p9,
+    texture: createHarmonicWaveTexture('#0b0a24', 'rgba(129, 140, 248, 0.6)', 'rgba(199, 210, 254, 0.45)'),
+    coreColor: 0x818cf8,
+    coreEmissive: 0xa5b4fc,
+    innerColor: 0x312e81,
+    innerEmissive: 0x1e1b4b,
+    outerColor: 0x4338ca,
+    outerEmissive: 0x312e81,
+    crustColor: 0x4f46e5,
+    crustEmissive: 0x3730a3
+  });
 }

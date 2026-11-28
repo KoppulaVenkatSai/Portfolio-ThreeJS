@@ -15,7 +15,11 @@ import {
   buildPlanet2, 
   buildPlanet3,
   buildPlanet4,
-  buildPlanet5
+  buildPlanet5,
+  buildPlanet6,
+  buildPlanet7,
+  buildPlanet8,
+  buildPlanet9
 } from './planets.js';
 import { WarpSystem } from '../EarthLanding/warp.js';
 import { CAMERA_RIG } from '../EarthLanding/camera.js';
@@ -28,7 +32,11 @@ const PLANET_COLORS = {
   planet2: { hex: '#ff6600', glow: 0xff5500 },
   planet3: { hex: '#d044ff', glow: 0xaa22ff },
   planet4: { hex: '#00ff88', glow: 0x00ff88 },
-  planet5: { hex: '#ffaa00', glow: 0xffaa00 }
+  planet5: { hex: '#ffaa00', glow: 0xffaa00 },
+  planet6: { hex: '#10b981', glow: 0x10b981 },
+  planet7: { hex: '#ff4488', glow: 0xff2266 },
+  planet8: { hex: '#38bdf8', glow: 0x38bdf8 },
+  planet9: { hex: '#a5b4fc', glow: 0x818cf8 }
 };
 
 export class KoppulaSystemManager {
@@ -230,12 +238,20 @@ export class KoppulaSystemManager {
     this.orbitRingsMap.planet3 = createOrbitRing(this.solarSystemGroup, CONFIG.orbits.p3.radius);
     this.orbitRingsMap.planet4 = createOrbitRing(this.solarSystemGroup, CONFIG.orbits.p4.radius);
     this.orbitRingsMap.planet5 = createOrbitRing(this.solarSystemGroup, CONFIG.orbits.p5.radius);
+    this.orbitRingsMap.planet6 = createOrbitRing(this.solarSystemGroup, CONFIG.orbits.p6.radius);
+    this.orbitRingsMap.planet7 = createOrbitRing(this.solarSystemGroup, CONFIG.orbits.p7.radius);
+    this.orbitRingsMap.planet8 = createOrbitRing(this.solarSystemGroup, CONFIG.orbits.p8.radius);
+    this.orbitRingsMap.planet9 = createOrbitRing(this.solarSystemGroup, CONFIG.orbits.p9.radius);
 
     this.planetObjects.planet1 = buildPlanet1(this.solarSystemGroup);
     this.planetObjects.planet2 = buildPlanet2(this.solarSystemGroup);
     this.planetObjects.planet3 = buildPlanet3(this.solarSystemGroup);
     this.planetObjects.planet4 = buildPlanet4(this.solarSystemGroup);
     this.planetObjects.planet5 = buildPlanet5(this.solarSystemGroup);
+    this.planetObjects.planet6 = buildPlanet6(this.solarSystemGroup);
+    this.planetObjects.planet7 = buildPlanet7(this.solarSystemGroup);
+    this.planetObjects.planet8 = buildPlanet8(this.solarSystemGroup);
+    this.planetObjects.planet9 = buildPlanet9(this.solarSystemGroup);
 
     Object.keys(this.planetObjects).forEach((key) => {
       const p = this.planetObjects[key];
@@ -262,7 +278,7 @@ export class KoppulaSystemManager {
       p.glowMaterial = glowMat;
 
       // Curved Text Title Label Mesh along top rim of planet
-      const labelTex = createCurvedTextTexture(data.title, colorInfo.hex);
+      const labelTex = createCurvedTextTexture(data.shortTitle || data.title, colorInfo.hex);
       const labelGeo = new THREE.PlaneGeometry(p.config.size * 6.2, p.config.size * 3.1);
       const labelMat = new THREE.MeshBasicMaterial({
         map: labelTex,
@@ -287,7 +303,7 @@ export class KoppulaSystemManager {
         const data = PROJECTS_DATA[key];
         const colorInfo = PLANET_COLORS[key] || { hex: '#00e5ff', glow: 0x00c8ff };
         if (p.hoverLabelMesh) {
-          p.hoverLabelMesh.material.map = createCurvedTextTexture(data.title, colorInfo.hex);
+          p.hoverLabelMesh.material.map = createCurvedTextTexture(data.shortTitle || data.title, colorInfo.hex);
           p.hoverLabelMesh.material.map.needsUpdate = true;
         }
       });

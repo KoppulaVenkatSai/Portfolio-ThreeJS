@@ -304,7 +304,7 @@ export function buildPlanetsTimeline(
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
-    controls.maxDistance = 150;
+    controls.maxDistance = 220;
     controls.minDistance = 6;
     controls.target.copy(targetCamLook);
     controls.enabled = false;

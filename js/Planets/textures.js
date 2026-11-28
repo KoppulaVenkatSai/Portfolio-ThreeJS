@@ -342,6 +342,46 @@ export function createBinaryRingTexture() {
   return texture;
 }
 
+export function createHarmonicWaveTexture(bgHex = '#0a0518', waveColor = 'rgba(129, 140, 248, 0.55)', accentColor = 'rgba(56, 189, 248, 0.45)') {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = bgHex;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Harmonic acoustic / RL policy wave bands
+  for (let band = 0; band < 18; band++) {
+    const baseY = (band / 18) * 512;
+    ctx.beginPath();
+    ctx.strokeStyle = band % 2 === 0 ? waveColor : accentColor;
+    ctx.lineWidth = 1.5 + (band % 3);
+    for (let x = 0; x <= 512; x += 8) {
+      const y = baseY + Math.sin(x * 0.03 + band * 0.7) * 14 + Math.cos(x * 0.07 - band) * 6;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  // Subtle circuit / spectral nodes
+  for (let i = 0; i < 45; i++) {
+    const x = Math.random() * 512;
+    const y = Math.random() * 512;
+    const r = 1.5 + Math.random() * 3.5;
+    ctx.fillStyle = i % 2 === 0 ? waveColor : accentColor;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  return texture;
+}
+
 export function createCurvedTextTexture(text, colorHexStr) {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
