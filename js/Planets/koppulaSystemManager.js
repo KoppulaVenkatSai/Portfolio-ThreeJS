@@ -33,10 +33,10 @@ const PLANET_COLORS = {
   planet3: { hex: '#d044ff', glow: 0xaa22ff },
   planet4: { hex: '#00ff88', glow: 0x00ff88 },
   planet5: { hex: '#ffaa00', glow: 0xffaa00 },
-  planet6: { hex: '#10b981', glow: 0x10b981 },
-  planet7: { hex: '#ff4488', glow: 0xff2266 },
-  planet8: { hex: '#38bdf8', glow: 0x38bdf8 },
-  planet9: { hex: '#a5b4fc', glow: 0x818cf8 }
+  planet6: { hex: '#3b82f6', glow: 0x3b82f6 },
+  planet7: { hex: '#ff2244', glow: 0xff2244 },
+  planet8: { hex: '#e2e8f0', glow: 0xcbd5e1 },
+  planet9: { hex: '#f472b6', glow: 0xec4899 }
 };
 
 export class KoppulaSystemManager {

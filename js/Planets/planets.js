@@ -1004,81 +1004,83 @@ function buildTectonicPlanet(parentGroup, {
 }
 
 // ------------------------------------------
-// PLANET 6: ASENSE FINANCIAL AI (EMERALD GRAPH)
+// PLANET 6: ASENSE FINANCIAL AI (ROYAL COBALT & GOLD)
 // ------------------------------------------
 export function buildPlanet6(parentGroup) {
   return buildTectonicPlanet(parentGroup, {
     id: 'planet6',
     type: 'financial',
     config: CONFIG.orbits.p6,
-    texture: createCyberLatticeTexture(),
-    coreColor: 0x10b981,
-    coreEmissive: 0x34d399,
-    innerColor: 0x064e3b,
-    innerEmissive: 0x022c22,
-    outerColor: 0x047857,
-    outerEmissive: 0x064e3b,
-    crustColor: 0x059669,
-    crustEmissive: 0x065f46
+    texture: createHarmonicWaveTexture('#040c1f', 'rgba(59, 130, 246, 0.65)', 'rgba(250, 204, 21, 0.40)'),
+    coreColor: 0x3b82f6,
+    coreEmissive: 0x60a5fa,
+    innerColor: 0x172554,
+    innerEmissive: 0x0b1536,
+    outerColor: 0x1e3a8a,
+    outerEmissive: 0x172554,
+    crustColor: 0x2563eb,
+    crustEmissive: 0x1d4ed8
   });
 }
 
 // ------------------------------------------
-// PLANET 7: AUTONOMOUS DRL SUITE (NEON CRIMSON)
+// PLANET 7: AUTONOMOUS DRL SUITE (NEON CRIMSON RED)
 // ------------------------------------------
 export function buildPlanet7(parentGroup) {
   return buildTectonicPlanet(parentGroup, {
     id: 'planet7',
     type: 'drl',
     config: CONFIG.orbits.p7,
-    texture: createHarmonicWaveTexture('#1a0410', 'rgba(255, 34, 102, 0.55)', 'rgba(251, 113, 133, 0.45)'),
-    coreColor: 0xff2266,
-    coreEmissive: 0xff4488,
-    innerColor: 0x500724,
-    innerEmissive: 0x2a0312,
+    texture: createHarmonicWaveTexture('#1a0308', 'rgba(255, 34, 68, 0.65)', 'rgba(255, 100, 120, 0.45)'),
+    coreColor: 0xff2244,
+    coreEmissive: 0xff4466,
+    innerColor: 0x4c0519,
+    innerEmissive: 0x28020c,
     outerColor: 0x881337,
     outerEmissive: 0x4c0519,
-    crustColor: 0xbe123c,
-    crustEmissive: 0x6b0822
+    crustColor: 0xe11d48,
+    crustEmissive: 0x7f1d1d
   });
 }
 
 // ------------------------------------------
-// PLANET 8: STREAMING VOICE STT (ARCTIC ICE)
+// PLANET 8: STREAMING VOICE STT (PLATINUM SILVER)
 // ------------------------------------------
 export function buildPlanet8(parentGroup) {
   return buildTectonicPlanet(parentGroup, {
     id: 'planet8',
     type: 'stt',
     config: CONFIG.orbits.p8,
-    texture: createHarmonicWaveTexture('#031525', 'rgba(56, 189, 248, 0.6)', 'rgba(125, 211, 252, 0.45)'),
-    coreColor: 0x38bdf8,
-    coreEmissive: 0x7dd3fc,
-    innerColor: 0x0c4a6e,
-    innerEmissive: 0x082f49,
-    outerColor: 0x0369a1,
-    outerEmissive: 0x0c4a6e,
-    crustColor: 0x0284c7,
-    crustEmissive: 0x075985
+    texture: createHarmonicWaveTexture('#111827', 'rgba(226, 232, 240, 0.65)', 'rgba(148, 163, 184, 0.45)'),
+    coreColor: 0xe2e8f0,
+    coreEmissive: 0xf8fafc,
+    innerColor: 0x334155,
+    innerEmissive: 0x1e293b,
+    outerColor: 0x64748b,
+    outerEmissive: 0x334155,
+    crustColor: 0x94a3b8,
+    crustEmissive: 0x475569,
+    roughness: 0.45,
+    metalness: 0.65
   });
 }
 
 // ------------------------------------------
-// PLANET 9: LOCAL NEURAL VOICE (ELECTRIC INDIGO)
+// PLANET 9: LOCAL NEURAL VOICE (NEON MAGENTA PINK)
 // ------------------------------------------
 export function buildPlanet9(parentGroup) {
   return buildTectonicPlanet(parentGroup, {
     id: 'planet9',
     type: 'tts',
     config: CONFIG.orbits.p9,
-    texture: createHarmonicWaveTexture('#0b0a24', 'rgba(129, 140, 248, 0.6)', 'rgba(199, 210, 254, 0.45)'),
-    coreColor: 0x818cf8,
-    coreEmissive: 0xa5b4fc,
-    innerColor: 0x312e81,
-    innerEmissive: 0x1e1b4b,
-    outerColor: 0x4338ca,
-    outerEmissive: 0x312e81,
-    crustColor: 0x4f46e5,
-    crustEmissive: 0x3730a3
+    texture: createHarmonicWaveTexture('#1f0518', 'rgba(244, 114, 182, 0.65)', 'rgba(251, 207, 232, 0.45)'),
+    coreColor: 0xec4899,
+    coreEmissive: 0xf472b6,
+    innerColor: 0x500724,
+    innerEmissive: 0x310416,
+    outerColor: 0x831843,
+    outerEmissive: 0x500724,
+    crustColor: 0xdb2777,
+    crustEmissive: 0x701a45
   });
 }

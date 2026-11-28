@@ -84,11 +84,11 @@ export const CONFIG = {
     orange: 0xcc3b00, // Rust-red orange for Physics Digital Twin
     crystal: 0x8811bb, // Deep amethyst violet for Asset Health & RUL
     emerald: 0x00cc77, // Emerald cyber green for Semantic ETL
-    amber: 0xffaa00,   // Golden amber for Requirement Seeker
-    goldTeal: 0x10b981, // Emerald-teal for ASense Financial AI
-    crimson: 0xff2266, // Neon crimson for Autonomous DRL Suite
-    arctic: 0x38bdf8,  // Arctic ice blue for Streaming Voice STT
-    indigo: 0x818cf8,  // Electric indigo for Local Neural Voice
+    amber: 0xffaa00,   // Golden amber for TheRequirementSeeker
+    cobalt: 0x3b82f6,  // Royal cobalt for ASense Financial AI
+    crimson: 0xff2244, // Neon crimson for Autonomous DRL Suite
+    platinum: 0xe2e8f0, // Platinum silver for Streaming Voice STT
+    magenta: 0xec4899, // Neon magenta pink for Local Neural Voice
     ambient: 0x010102 // Barely-there ambient light for high contrast
   },
   orbits: {
